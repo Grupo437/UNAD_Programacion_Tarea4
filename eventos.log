@@ -1,0 +1,13 @@
+[EVENTO] 2026-05-11 00:23:53 - Inicio del sistema Software FJ.
+[EVENTO] 2026-05-11 00:24:26 - Cliente creado correctamente: Andrés Nova
+[ERROR] 2026-05-11 00:24:26 - Error al crear cliente: El documento del cliente solo debe contener números.
+[EVENTO] 2026-05-11 00:24:26 - Servicio creado correctamente: Sala de reuniones Software FJ
+[EVENTO] 2026-05-11 00:24:26 - Servicio creado correctamente: Alquiler de portátil
+[EVENTO] 2026-05-11 00:24:26 - Servicio creado correctamente: Asesoría en programación
+[ERROR] 2026-05-11 00:24:26 - Error al crear servicio: El precio del servicio debe ser mayor que cero.
+[EVENTO] 2026-05-11 00:24:26 - Reserva creada para el cliente Andrés Nova
+[EVENTO] 2026-05-11 00:24:26 - Reserva confirmada para Andrés Nova
+[EVENTO] 2026-05-11 00:24:26 - Reserva procesada correctamente para Andrés Nova
+[EVENTO] 2026-05-11 00:24:26 - Finalizó el intento de procesamiento de una reserva.
+[ERROR] 2026-05-11 00:24:26 - Error al crear reserva: La duración de la reserva debe ser mayor que cero.
+[EVENTO] 2026-05-11 00:26:17 - Finalización del sistema Software FJ.
