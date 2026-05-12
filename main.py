@@ -2,7 +2,7 @@ from cliente import Cliente
 from servicio import ReservaSala, AlquilerEquipo, AsesoriaEspecializada
 from reserva import Reserva
 from excepciones import ErrorCliente, ErrorServicio, ErrorReserva
-from logger import registrar_evento
+from logger import registrar_evento, registrar_error
 
 
 # Aquí se muestran los títulos principales del sistema.
@@ -53,10 +53,12 @@ def registrar_cliente(clientes):
         clientes.append(cliente)
 
         print("Cliente registrado correctamente.")
+        registrar_evento(f"Cliente registrado desde el menú: {cliente.obtener_nombre()}")
         print(cliente.mostrar_informacion())
 
     except ErrorCliente as error:
         print("Error:", error)
+        registrar_error(f"Error al registrar cliente desde menú: {error}")
 
 
 # Aquí se crea un servicio desde el menú.
@@ -120,14 +122,16 @@ def crear_servicio(servicios):
         servicios.append(servicio)
 
         print("Servicio creado correctamente.")
+        registrar_evento(f"Servicio creado correctamente: {servicio.describir_servicio()}")
         print(servicio.describir_servicio())
 
     except ErrorServicio as error:
         print("Error:", error)
+        registrar_error(f"Error al crear servicio: {error}")
 
     except ValueError:
         print("Error: El dato ingresado debe ser numérico.")
-
+        registrar_error("Se ingresó un valor no numérico al crear servicio.")
 
 # Aquí se muestran los clientes registrados.
 def ver_clientes(clientes):
@@ -210,16 +214,20 @@ def crear_reserva(clientes, servicios, reservas):
         reservas.append(reserva)
 
         print("Reserva creada correctamente.")
+        registrar_evento("Reserva creada correctamente.")
         print(reserva.mostrar_informacion())
 
     except IndexError:
         print("Error: La opción seleccionada no existe.")
+        registrar_error("Se seleccionó una opción de reserva inexistente.")
 
     except ValueError:
         print("Error: Debe ingresar un número válido.")
+        registrar_error("Se ingresó un valor inválido al crear reserva.")
 
     except ErrorReserva as error:
         print("Error:", error)
+        registrar_error(f"Error al crear reserva: {error}")
 
 
 # Aquí se confirma una reserva existente.
@@ -243,15 +251,19 @@ def confirmar_reserva(reservas):
 
         resultado = reservas[numero_reserva].confirmar_reserva()
         print(resultado)
+        registrar_evento("Reserva confirmada correctamente.")
 
     except IndexError:
         print("Error: La reserva seleccionada no existe.")
+        registrar_error("Se intentó confirmar una reserva inexistente.")
 
     except ValueError:
         print("Error: Debe ingresar un número válido.")
+        registrar_error("Valor inválido al confirmar reserva.")
 
     except ErrorReserva as error:
         print("Error:", error)
+        registrar_error(f"Error al confirmar reserva: {error}")
 
 
 # Aquí se cancela una reserva existente.
@@ -275,15 +287,19 @@ def cancelar_reserva(reservas):
 
         resultado = reservas[numero_reserva].cancelar_reserva()
         print(resultado)
+        registrar_evento("Reserva cancelada correctamente.")
 
     except IndexError:
         print("Error: La reserva seleccionada no existe.")
+        registrar_error("Se intentó cancelar una reserva inexistente.")
 
     except ValueError:
         print("Error: Debe ingresar un número válido.")
+        registrar_error("Valor inválido al cancelar reserva.")
 
     except ErrorReserva as error:
         print("Error:", error)
+        registrar_error(f"Error al cancelar reserva: {error}")
 
 
 # Aquí se procesa una reserva confirmada.
@@ -307,15 +323,19 @@ def procesar_reserva(reservas):
 
         resultado = reservas[numero_reserva].procesar_reserva()
         print(resultado)
+        registrar_evento("Reserva procesada correctamente.")
 
     except IndexError:
         print("Error: La reserva seleccionada no existe.")
+        registrar_error("Se intentó procesar una reserva inexistente.")
 
     except ValueError:
         print("Error: Debe ingresar un número válido.")
+        registrar_error("Valor inválido al procesar reserva.")
 
     except ErrorReserva as error:
         print("Error:", error)
+        registrar_error(f"Error al procesar reserva: {error}")
 
 
 # Aquí se ejecutan pruebas automáticas para demostrar el funcionamiento del sistema.
@@ -481,5 +501,5 @@ def main():
 
 # Aquí se ejecuta el programa principal.
 if __name__ == "__main__":
-    main()1
+    main()
     

@@ -1,5 +1,5 @@
 from excepciones import ErrorCliente
-from logger import registrar_evento, registrar_error
+from logger import registrar_evento, registrar_error, registrar_advertencia
 
 
 # Esta clase representa a los clientes del sistema.
@@ -25,6 +25,7 @@ class Cliente:
     # Aquí se valida que el nombre no esté vacío.
     def validar_nombre(self, nombre):
         if nombre is None or nombre.strip() == "":
+            registrar_advertencia("Se intentó registrar un cliente sin nombre.")
             raise ErrorCliente("El nombre del cliente no puede estar vacío.")
 
     # Aquí se valida que el documento sea numérico.
